@@ -1,0 +1,50 @@
+menu = {
+    "Monday":    "Idli | Rice & Dal | Chapati & Paneer",
+    "Tuesday":   "Poha | Veg Biryani | Chapati & Mix Veg",
+    "Wednesday": {"Veg": "Paneer Butter Masala & Roti", "Non-Veg": "Chicken Curry & Rice"},
+    "Thursday":  "Upma | Lemon Rice | Dal Tadka & Roti",
+    "Friday":    "Puri | Rice & Kadhi | Dal Makhani",
+    "Saturday":  "Paratha | Khichdi | Veg Manchurian",
+    "Sunday":    {"Veg": "Veg Pulao & Paneer Tikka", "Non-Veg": "Special Chicken Biryani"}
+}
+
+# Stores {student_id: "Veg" or "Non-Veg"} to avoid duplicate counting
+students = {}
+feedbacks = []
+
+while True:
+    print("\n--- HOSTEL MESS FOOD SYSTEM ---")
+    print("1. View Menu  2. Register Veg/Non-Veg  3. Kitchen Count (Zero Waste)  4. Feedback  5. Exit")
+    choice = input("Choose (1-5): ")
+
+    if choice == "1":
+        for day, meals in menu.items():
+            if day in ["Wednesday", "Sunday"]:
+                print(f"{day} -> Veg: {meals['Veg']} | Non-Veg: {meals['Non-Veg']}")
+            else:
+                print(f"{day} -> {meals}")
+
+    elif choice == "2":
+        sid = input("Enter Student Name or Roll No: ").strip().title()
+        pref = input("Are you Veg or Non-Veg? (Veg / Non-Veg): ").strip().title()
+        if pref in ["Veg", "Non-Veg"]:
+            students[sid] = pref
+            print(f"Updated: {sid} is registered as {pref}.")
+        else:
+            print("Invalid input. Please enter Veg or Non-Veg.")
+
+    elif choice == "3":
+        veg_count = list(students.values()).count("Veg")
+        non_veg_count = list(students.values()).count("Non-Veg")
+        print(f"\n--- WED/SUN KITCHEN COUNT (TOTAL: {len(students)}) ---")
+        print(f"Prepare Veg Meals:     {veg_count}")
+        print(f"Prepare Non-Veg Meals: {non_veg_count}")
+
+    elif choice == "4":
+        fb = input("Enter food feedback: ")
+        feedbacks.append(fb)
+        print("Feedback saved!")
+
+    elif choice == "5":
+        print("Exiting...")
+        break
